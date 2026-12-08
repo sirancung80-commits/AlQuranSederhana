@@ -12,38 +12,59 @@ jobs:
       - name: Checkout kode
         uses: actions/checkout@v4
 
-      - name: Download & Susun 114 Surah Lengkap
+      - name: Download Font Mushaf & 114 Surah (Arab + Latin + Terjemah)
         run: |
-          mkdir -p app/src/main/assets
+          mkdir -p app/src/main/assets/fonts
+          curl -L -f -s "https://github.com/google/fonts/raw/main/ofl/scheherazadenew/ScheherazadeNew-Regular.ttf" -o app/src/main/assets/fonts/mushaf.ttf || true
           python3 -c '
           import json, urllib.request
           hasil = []
           for i in range(1, 115):
-              url = f"https://raw.githubusercontent.com/rioastamal/quran-json/master/surah/{i}.json"
-              with urllib.request.urlopen(url, timeout=30) as req:
-                  raw = json.loads(req.read().decode("utf-8"))
-              s = raw[str(i)]
-              teks_arab = s["text"]
-              teks_id = s["translations"]["id"]["text"]
-              jumlah_ayat = int(s["number_of_ayah"])
-              daftar_ayat = []
-              for a in range(1, jumlah_ayat + 1):
-                  k = str(a)
-                  daftar_ayat.append({
-                      "nomor": a,
-                      "arab": teks_arab.get(k, ""),
-                      "terjemah": teks_id.get(k, "")
+              try:
+                  url = f"https://equran.id/api/v2/surat/{i}"
+                  req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                  with urllib.request.urlopen(req, timeout=30) as res:
+                      raw = json.loads(res.read().decode("utf-8"))["data"]
+                  daftar_ayat = []
+                  for a in raw["ayat"]:
+                      daftar_ayat.append({
+                          "nomor": int(a["nomorAyat"]),
+                          "arab": a.get("teksArab", ""),
+                          "latin": a.get("teksLatin", ""),
+                          "terjemah": a.get("teksIndonesia", "")
+                      })
+                  hasil.append({
+                      "nomor": int(raw["nomor"]),
+                      "nama": raw["namaLatin"],
+                      "arab": raw["nama"],
+                      "arti": raw["arti"],
+                      "ayat": daftar_ayat
                   })
-              hasil.append({
-                  "nomor": int(s["number"]),
-                  "nama": s["name_latin"],
-                  "arab": s["name"],
-                  "arti": s["translations"]["id"]["name"],
-                  "ayat": daftar_ayat
-              })
+              except Exception:
+                  url2 = f"https://raw.githubusercontent.com/rioastamal/quran-json/master/surah/{i}.json"
+                  with urllib.request.urlopen(url2, timeout=30) as res2:
+                      raw2 = json.loads(res2.read().decode("utf-8"))
+                  s = raw2[str(i)]
+                  jumlah = int(s["number_of_ayah"])
+                  daftar_ayat = []
+                  for a in range(1, jumlah + 1):
+                      k = str(a)
+                      daftar_ayat.append({
+                          "nomor": a,
+                          "arab": s["text"].get(k, ""),
+                          "latin": "",
+                          "terjemah": s["translations"]["id"]["text"].get(k, "")
+                      })
+                  hasil.append({
+                      "nomor": int(s["number"]),
+                      "nama": s["name_latin"],
+                      "arab": s["name"],
+                      "arti": s["translations"]["id"]["name"],
+                      "ayat": daftar_ayat
+                  })
           with open("app/src/main/assets/quran.json", "w", encoding="utf-8") as f:
               json.dump(hasil, f, ensure_ascii=False)
-          print(f"Berhasil menyusun {len(hasil)} surah lengkap.")
+          print(f"Selesai menyusun {len(hasil)} surah.")
           '
 
       - name: Setup JDK 17
@@ -66,5 +87,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AlQuran-114-Surah-v1
+          name: AlQuran-Neo-Upgrade1
           path: app/build/outputs/apk/debug/app-debug.apk
