@@ -1,73 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#FAFAFA">
+<LinearLayout android:background="#FAFAFA" android:id="@+id/rootMain" android:layout_height="match_parent" android:layout_width="match_parent" android:orientation="vertical" xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <Button
-        android:id="@+id/btnAsmaulHusna"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="10dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="4dp"
-        android:background="#145A32"
-        android:textColor="#FFFFFF"
-        android:textStyle="bold"
-        android:textSize="14sp"
-        android:text="99 Asmaul Husna &amp; Artinya" />
+    <LinearLayout android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="horizontal" android:paddingBottom="4dp" android:paddingEnd="8dp" android:paddingStart="8dp" android:paddingTop="6dp">
 
-    <LinearLayout
-        android:id="@+id/bannerLanjutBaca"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:background="#E8F5E9"
-        android:padding="14dp"
-        android:visibility="gone">
+        <Button android:background="#145A32" android:id="@+id/btnAsmaulHusna" android:layout_height="40dp" android:layout_weight="1.3" android:layout_width="0dp" android:text="Asmaul Husna" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold"/>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="LANJUT BACA TERAKHIR"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:textColor="#2E7D32" />
+        <Button android:background="#1E8449" android:id="@+id/btnFavorit" android:layout_height="40dp" android:layout_marginStart="5dp" android:layout_weight="1" android:layout_width="0dp" android:text="★ Favorit" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold"/>
 
-        <TextView
-            android:id="@+id/tvInfoLanjutBaca"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:textColor="#1B5E20" />
+        <Button android:background="#2E4053" android:id="@+id/btnTemaMain" android:layout_height="40dp" android:layout_marginStart="5dp" android:layout_weight="1" android:layout_width="0dp" android:text="Tema: Terang" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold"/>
     </LinearLayout>
 
-    <EditText
-        android:id="@+id/etCariSurah"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Cari nama atau nomor surah..."
-        android:singleLine="true"
-        android:imeOptions="actionSearch"
-        android:padding="14dp"
-        android:textSize="15sp"
-        android:textColor="#212121"
-        android:textColorHint="#757575"
-        android:background="#FFFFFF" />
+    <LinearLayout android:background="#E8F5E9" android:id="@+id/bannerLanjutBaca" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="vertical" android:padding="12dp" android:visibility="gone">
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#E0E0E0" />
+        <TextView android:id="@+id/tvLabelLanjutBaca" android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="LANJUT BACA TERAKHIR" android:textColor="#2E7D32" android:textSize="11sp" android:textStyle="bold"/>
 
-    <ListView
-        android:id="@+id/listSurah"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:divider="#E0E0E0"
-        android:dividerHeight="1dp" />
+        <TextView android:id="@+id/tvInfoLanjutBaca" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:layout_width="wrap_content" android:textColor="#1B5E20" android:textSize="14sp" android:textStyle="bold"/>
+    </LinearLayout>
+
+    <EditText android:background="#FFFFFF" android:hint="Cari surah atau kata dalam terjemahan..." android:id="@+id/etCariSurah" android:imeOptions="actionSearch" android:layout_height="wrap_content" android:layout_width="match_parent" android:padding="13dp" android:singleLine="true" android:textColor="#212121" android:textColorHint="#757575" android:textSize="14sp"/>
+
+    <View android:background="#E0E0E0" android:layout_height="1dp" android:layout_width="match_parent"/>
+
+    <ListView android:divider="#E0E0E0" android:dividerHeight="1dp" android:id="@+id/listSurah" android:layout_height="match_parent" android:layout_width="match_parent"/>
 </LinearLayout>
