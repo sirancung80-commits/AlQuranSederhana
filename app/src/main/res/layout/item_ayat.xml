@@ -7,14 +7,31 @@
     android:padding="16dp"
     android:background="#FFFFFF">
 
-    <TextView
-        android:id="@+id/tvNomorAyat"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        android:textColor="#1B5E20"
-        android:layout_marginBottom="8dp" />
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/tvNomorAyat"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="#1B5E20" />
+
+        <Button
+            android:id="@+id/btnPutarAyat"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:text="▶ Putar"
+            android:textSize="11sp" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/tvTeksArab"
