@@ -23,6 +23,10 @@
         <activity
             android:name=".SurahActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".AsmaulHusnaActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
