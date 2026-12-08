@@ -12,12 +12,14 @@ jobs:
       - name: Checkout kode
         uses: actions/checkout@v4
 
-      - name: Download Font Mushaf & 114 Surah (Arab + Latin + Terjemah)
+      - name: Download Font, 114 Surah & Doa Harian
         run: |
           mkdir -p app/src/main/assets/fonts
           curl -L -f -s "https://github.com/google/fonts/raw/main/ofl/scheherazadenew/ScheherazadeNew-Regular.ttf" -o app/src/main/assets/fonts/mushaf.ttf || true
           python3 -c '
           import json, urllib.request
+
+          # 1. Susun 114 Surah
           hasil = []
           for i in range(1, 115):
               try:
@@ -64,7 +66,65 @@ jobs:
                   })
           with open("app/src/main/assets/quran.json", "w", encoding="utf-8") as f:
               json.dump(hasil, f, ensure_ascii=False)
-          print(f"Selesai menyusun {len(hasil)} surah.")
+
+          # 2. Susun Doa Harian Lengkap (dengan cadangan bawaan jika URL gagal)
+          doa_cadangan = [
+              {"nomor": 1, "judul": "Doa Sebelum Tidur", "arab": "بِاسْمِكَ اللَّهُمَّ أَحْيَا وَأَمُوتُ", "latin": "Bismika allahumma ahya wa amutu", "arti": "Dengan menyebut nama-Mu ya Allah, aku hidup dan aku mati."},
+              {"nomor": 2, "judul": "Doa Bangun Tidur", "arab": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", "latin": "Alhamdulillahilladzi ahyana ba da ma amatana wa ilaihin nusyur", "arti": "Segala puji bagi Allah yang telah menghidupkan kami setelah mematikan kami, dan kepada-Nya kami dikembalikan."},
+              {"nomor": 3, "judul": "Doa Sebelum Makan", "arab": "اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ", "latin": "Allahumma barik lana fima razaqtana wa qina adzabannar", "arti": "Ya Allah, berkahilah kami pada rezeki yang telah Engkau karuniakan kepada kami dan lindungilah kami dari siksa api neraka."},
+              {"nomor": 4, "judul": "Doa Sesudah Makan", "arab": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ", "latin": "Alhamdulillahilladzi ath amana wa saqana wa ja alana muslimin", "arti": "Segala puji bagi Allah yang telah memberi kami makan dan minum serta menjadikan kami orang-orang muslim."},
+              {"nomor": 5, "judul": "Doa Masuk Kamar Mandi / WC", "arab": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ", "latin": "Allahumma inni a udzubika minal khubutsi wal khaba its", "arti": "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari godaan setan laki-laki dan setan perempuan."},
+              {"nomor": 6, "judul": "Doa Keluar Kamar Mandi / WC", "arab": "غُفْرَانَكَ", "latin": "Ghufranaka", "arti": "Aku memohon ampunan-Mu, ya Allah."},
+              {"nomor": 7, "judul": "Doa Keluar Rumah", "arab": "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", "latin": "Bismillahi tawakkaltu alallahi wa la haula wa la quwwata illa billah", "arti": "Dengan nama Allah, aku bertawakal kepada Allah, tiada daya dan kekuatan kecuali dengan pertolongan Allah."},
+              {"nomor": 8, "judul": "Doa Masuk Rumah", "arab": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلِجِ وَخَيْرَ الْمَخْرَجِ بِسْمِ اللَّهِ وَلَجْنَا", "latin": "Allahumma inni as aluka khairal mauliji wa khairal makhraji bismillahi walajna", "arti": "Ya Allah, sesungguhnya aku memohon kepada-Mu sebaik-baik tempat masuk dan tempat keluar; dengan nama Allah kami masuk."},
+              {"nomor": 9, "judul": "Doa Memakai Pakaian", "arab": "الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ", "latin": "Alhamdulillahilladzi kasani hadza wa razaqanihi min ghairi haulim minni wa la quwwah", "arti": "Segala puji bagi Allah yang telah memakaikan pakaian ini kepadaku dan mengaruniakannya kepadaku tanpa daya dan kekuatanku."},
+              {"nomor": 10, "judul": "Doa Kebaikan Dunia Akhirat (Sapu Jagat)", "arab": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", "latin": "Rabbana atina fid dunya hasanatan wa fil akhirati hasanatan wa qina adzabannar", "arti": "Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, serta lindungilah kami dari azab neraka."},
+              {"nomor": 11, "judul": "Doa untuk Kedua Orang Tua", "arab": "رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا", "latin": "Rabbighfir li wa liwalidayya warhamhuma kama rabbayani shaghira", "arti": "Ya Tuhanku, ampunilah aku dan kedua orang tuaku, serta sayangilah keduanya sebagaimana mereka mendidikku sewaktu kecil."},
+              {"nomor": 12, "judul": "Doa Memohon Ilmu yang Bermanfaat", "arab": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا", "latin": "Allahumma inni as aluka ilman nafi an wa rizqan thayyiban wa amalan mutaqabbala", "arti": "Ya Allah, aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang halal, dan amal yang diterima."},
+              {"nomor": 13, "judul": "Doa Mohon Ketetapan Hati", "arab": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ", "latin": "Ya muqallibal qulub tsabbit qalbi ala dinik", "arti": "Wahai Dzat yang membolak-balikkan hati, teguhkanlah hatiku atas agama-Mu."},
+              {"nomor": 14, "judul": "Doa Mohon Kemudahan Urusan", "arab": "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي", "latin": "Rabbisyrah li shadri wa yassir li amri", "arti": "Ya Tuhanku, lapangkanlah dadaku dan mudahkanlah segala urusanku."},
+              {"nomor": 15, "judul": "Doa Ketika Kesulitan / Sedih", "arab": "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ", "latin": "La ilaha illa anta subhanaka inni kuntu minazh zhalimin", "arti": "Tiada Tuhan selain Engkau, Maha Suci Engkau; sesungguhnya aku termasuk orang-orang yang zalim."},
+              {"nomor": 16, "judul": "Doa Naik Kendaraan", "arab": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ", "latin": "Subhanalladzi sakhkhara lana hadza wa ma kunna lahu muqrinin wa innna ila rabbina lamunqalibun", "arti": "Maha Suci Tuhan yang telah menundukkan semua ini bagi kami, padahal kami sebelumnya tidak mampu menguasainya, dan sesungguhnya kami akan kembali kepada Tuhan kami."},
+              {"nomor": 17, "judul": "Doa Ketika Turun Hujan", "arab": "اللَّهُمَّ صَيِّبًا نَافِعًا", "latin": "Allahumma shayyiban nafi an", "arti": "Ya Allah, turunkanlah hujan yang bermanfaat."},
+              {"nomor": 18, "judul": "Doa Berpagi Hari", "arab": "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ", "latin": "Allahumma bika ashbahna wa bika amsayna wa bika nahya wa bika namutu wa ilaikan nusyur", "arti": "Ya Allah, dengan rahmat dan pertolongan-Mu kami memasuki waktu pagi, memasuki waktu sore, hidup, dan mati; dan kepada-Mu tempat kembali."},
+              {"nomor": 19, "judul": "Doa Bersore Hari", "arab": "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ", "latin": "Allahumma bika amsayna wa bika ashbahna wa bika nahya wa bika namutu wa ilaikal mashir", "arti": "Ya Allah, dengan rahmat dan pertolongan-Mu kami memasuki waktu sore, memasuki waktu pagi, hidup, dan mati; dan kepada-Mu tempat kembali."},
+              {"nomor": 20, "judul": "Doa Mohon Perlindungan dari Keburukan", "arab": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", "latin": "A udzubikalimatillahit tammati min syarri ma khalaq", "arti": "Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari kejahatan makhluk yang diciptakan-Nya."}
+          ]
+
+          doa_list = []
+          for sumber in [
+              "https://doa-doa-api-ahmadramadhan.fly.dev/api",
+              "https://raw.githubusercontent.com/fitrah-id/doa-harian-api/master/data/doa.json"
+          ]:
+              try:
+                  req_doa = urllib.request.Request(sumber, headers={"User-Agent": "Mozilla/5.0"})
+                  with urllib.request.urlopen(req_doa, timeout=20) as res_doa:
+                      raw_doa = json.loads(res_doa.read().decode("utf-8"))
+                  if isinstance(raw_doa, list) and len(raw_doa) > 0:
+                      for idx, d in enumerate(raw_doa, 1):
+                          judul = str(d.get("doa", d.get("title", ""))).strip()
+                          arab = str(d.get("ayat", d.get("arabic", ""))).strip()
+                          latin = str(d.get("latin", "")).strip()
+                          arti = str(d.get("artinya", d.get("translation", ""))).strip()
+                          if judul and (arab or arti):
+                              doa_list.append({
+                                  "nomor": idx,
+                                  "judul": judul,
+                                  "arab": arab,
+                                  "latin": latin,
+                                  "arti": arti
+                              })
+                      if len(doa_list) >= 10:
+                          break
+              except Exception:
+                  doa_list = []
+
+          if len(doa_list) == 0:
+              doa_list = doa_cadangan
+
+          with open("app/src/main/assets/doa.json", "w", encoding="utf-8") as f:
+              json.dump(doa_list, f, ensure_ascii=False)
+          print(f"Berhasil menyusun {len(hasil)} surah dan {len(doa_list)} doa harian.")
           '
 
       - name: Setup JDK 17
@@ -87,5 +147,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AlQuran-Neo-Upgrade1
+          name: AlQuran-Neo-Lengkap
           path: app/build/outputs/apk/debug/app-debug.apk
