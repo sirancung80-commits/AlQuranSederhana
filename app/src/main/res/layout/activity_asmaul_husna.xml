@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FAFAFA">
+
+    <EditText
+        android:id="@+id/etCariAsmaul"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Cari nama atau arti Asmaul Husna..."
+        android:singleLine="true"
+        android:imeOptions="actionSearch"
+        android:padding="14dp"
+        android:textSize="15sp"
+        android:textColor="#212121"
+        android:textColorHint="#757575"
+        android:background="#FFFFFF" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E0E0E0" />
+
+    <ListView
+        android:id="@+id/listAsmaul"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:divider="#E0E0E0"
+        android:dividerHeight="1dp" />
+</LinearLayout>
