@@ -5,6 +5,20 @@
     android:orientation="vertical"
     android:background="#FAFAFA">
 
+    <Button
+        android:id="@+id/btnAsmaulHusna"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="4dp"
+        android:background="#145A32"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:textSize="14sp"
+        android:text="99 Asmaul Husna &amp; Artinya" />
+
     <LinearLayout
         android:id="@+id/bannerLanjutBaca"
         android:layout_width="match_parent"
