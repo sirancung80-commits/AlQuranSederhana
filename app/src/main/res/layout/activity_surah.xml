@@ -1,97 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#FFFFFF">
+<LinearLayout android:background="#FFFFFF" android:id="@+id/rootSurah" android:layout_height="match_parent" android:layout_width="match_parent" android:orientation="vertical" xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:background="#F1F8E9"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:paddingTop="6dp"
-        android:paddingBottom="6dp"
-        android:gravity="center_vertical">
+    <HorizontalScrollView android:background="#F1F8E9" android:id="@+id/toolbarSurah" android:layout_height="wrap_content" android:layout_width="match_parent" android:scrollbars="none">
 
-        <Button
-            android:id="@+id/btnKecil"
-            android:layout_width="44dp"
-            android:layout_height="38dp"
-            android:text="A-"
-            android:textSize="12sp" />
+        <LinearLayout android:gravity="center_vertical" android:layout_height="wrap_content" android:layout_width="wrap_content" android:orientation="horizontal" android:paddingBottom="6dp" android:paddingEnd="8dp" android:paddingStart="8dp" android:paddingTop="6dp">
 
-        <Button
-            android:id="@+id/btnBesar"
-            android:layout_width="44dp"
-            android:layout_height="38dp"
-            android:layout_marginStart="2dp"
-            android:text="A+"
-            android:textSize="12sp" />
+            <Button android:id="@+id/btnKecil" android:layout_height="36dp" android:layout_width="42dp" android:text="A-" android:textSize="11sp"/>
 
-        <Button
-            android:id="@+id/btnModeSuara"
-            android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:layout_marginStart="4dp"
-            android:text="Arab+Indo"
-            android:textSize="11sp" />
+            <Button android:id="@+id/btnBesar" android:layout_height="36dp" android:layout_marginStart="3dp" android:layout_width="42dp" android:text="A+" android:textSize="11sp"/>
 
-        <View
-            android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_weight="1" />
+            <Button android:id="@+id/btnLatin" android:layout_height="36dp" android:layout_marginStart="4dp" android:layout_width="wrap_content" android:text="Latin: ON" android:textSize="11sp"/>
 
-        <Button
-            android:id="@+id/btnTerjemah"
-            android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:text="Arti: ON"
-            android:textSize="11sp" />
+            <Button android:id="@+id/btnTerjemah" android:layout_height="36dp" android:layout_marginStart="4dp" android:layout_width="wrap_content" android:text="Arti: ON" android:textSize="11sp"/>
+
+            <Button android:id="@+id/btnModeSuara" android:layout_height="36dp" android:layout_marginStart="4dp" android:layout_width="wrap_content" android:text="Arab+Indo" android:textSize="11sp"/>
+
+            <Button android:id="@+id/btnTemaSurah" android:layout_height="36dp" android:layout_marginStart="4dp" android:layout_width="wrap_content" android:text="Tema" android:textSize="11sp"/>
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <LinearLayout android:background="#1B5E20" android:gravity="center_vertical" android:id="@+id/panelAudio" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="horizontal" android:paddingBottom="6dp" android:paddingEnd="10dp" android:paddingStart="14dp" android:paddingTop="6dp" android:visibility="gone">
+
+        <TextView android:id="@+id/tvStatusAudio" android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:text="Memutar..." android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold"/>
+
+        <Button android:id="@+id/btnStopAudio" android:layout_height="36dp" android:layout_width="wrap_content" android:text="Stop" android:textSize="12sp"/>
     </LinearLayout>
 
-    <LinearLayout
-        android:id="@+id/panelAudio"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:background="#1B5E20"
-        android:paddingStart="14dp"
-        android:paddingEnd="10dp"
-        android:paddingTop="6dp"
-        android:paddingBottom="6dp"
-        android:gravity="center_vertical"
-        android:visibility="gone">
-
-        <TextView
-            android:id="@+id/tvStatusAudio"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Memutar..."
-            android:textColor="#FFFFFF"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/btnStopAudio"
-            android:layout_width="wrap_content"
-            android:layout_height="36dp"
-            android:text="Stop"
-            android:textSize="12sp" />
-    </LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#C8E6C9" />
-
-    <ListView
-        android:id="@+id/listAyat"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:divider="#EEEEEE"
-        android:dividerHeight="1dp" />
+    <ListView android:divider="#EEEEEE" android:dividerHeight="1dp" android:id="@+id/listAyat" android:layout_height="match_parent" android:layout_width="match_parent"/>
 </LinearLayout>
