@@ -68,6 +68,7 @@ public class MainActivity extends Activity {
 
         rootMain = findViewById(R.id.rootMain);
         Button btnAsmaulHusna = findViewById(R.id.btnAsmaulHusna);
+        Button btnDoaHarian = findViewById(R.id.btnDoaHarian);
         Button btnFavorit = findViewById(R.id.btnFavorit);
         btnTemaMain = findViewById(R.id.btnTemaMain);
         bannerLanjutBaca = findViewById(R.id.bannerLanjutBaca);
@@ -77,6 +78,7 @@ public class MainActivity extends Activity {
         listSurah = findViewById(R.id.listSurah);
 
         btnAsmaulHusna.setOnClickListener(v -> startActivity(new Intent(this, AsmaulHusnaActivity.class)));
+        btnDoaHarian.setOnClickListener(v -> startActivity(new Intent(this, DoaHarianActivity.class)));
         btnFavorit.setOnClickListener(v -> startActivity(new Intent(this, BookmarkActivity.class)));
 
         btnTemaMain.setOnClickListener(v -> {
@@ -136,7 +138,7 @@ public class MainActivity extends Activity {
     }
 
     private void terapkanTema() {
-        btnTemaMain.setText("Tema: " + ThemeHelper.namaTema(temaAktif));
+        btnTemaMain.setText(ThemeHelper.namaTema(temaAktif));
         rootMain.setBackgroundColor(ThemeHelper.bgUtama(temaAktif));
         etCariSurah.setBackgroundColor(ThemeHelper.bgCard(temaAktif));
         etCariSurah.setTextColor(ThemeHelper.teksUtama(temaAktif));
@@ -177,7 +179,6 @@ public class MainActivity extends Activity {
         String rawTrim = keyword.trim();
         String k = normalisasi(rawTrim);
 
-        // 1. Cari di daftar 114 surah
         for (int i = 0; i < CACHE_QURAN.length(); i++) {
             JSONObject s = CACHE_QURAN.optJSONObject(i);
             if (s == null) continue;
@@ -205,7 +206,6 @@ public class MainActivity extends Activity {
             }
         }
 
-        // 2. Jika mengetik minimal 3 huruf, cari juga kata di seluruh 6.236 terjemahan ayat
         if (rawTrim.length() >= 3) {
             String kataKunci = rawTrim.toLowerCase(Locale.ROOT);
             int batasAyat = 45;
@@ -300,4 +300,4 @@ public class MainActivity extends Activity {
             return convertView;
         }
     }
-                                        }
+}
