@@ -5,9 +5,8 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.media.AudioAttributes;
 import android.media.MediaPlayer;
+import android.net.Uri;
 import android.os.Bundle;
-import android.speech.tts.TextToSpeech;
-import android.speech.tts.UtteranceProgressListener;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,8 +21,13 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.InputStream;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 public class SurahActivity extends Activity {
 
@@ -51,8 +55,8 @@ public class SurahActivity extends Activity {
     private boolean sedangPutar = false;
 
     private MediaPlayer mediaPlayer;
-    private TextToSpeech tts;
-    private boolean ttsSiap = false;
+    private final List<String> potonganIndo = new ArrayList<>();
+    private int indeksPotonganIndo = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -80,7 +84,6 @@ public class SurahActivity extends Activity {
 
         btnTerjemah.setText(tampilTerjemah ? "Arti: ON" : "Arti: OFF");
         perbaruiLabelModeSuara();
-        siapkanTTS();
 
         try {
             JSONArray allSurah = MainActivity.CACHE_QURAN;
@@ -106,7 +109,6 @@ public class SurahActivity extends Activity {
                 listAyat.setSelection(targetAyatIndex);
             }
 
-            // Ketuk area ayat untuk menyimpan Terakhir Dibaca
             listAyat.setOnItemClickListener((parent, view, position, id) -> {
                 JSONObject ayat = daftarAyat.optJSONObject(position);
                 if (ayat != null) {
@@ -172,38 +174,6 @@ public class SurahActivity extends Activity {
         }
     }
 
-    private void siapkanTTS() {
-        tts = new TextToSpeech(this, status -> {
-            if (status == TextToSpeech.SUCCESS) {
-                int hasil = tts.setLanguage(new Locale("id", "ID"));
-                ttsSiap = (hasil != TextToSpeech.LANG_MISSING_DATA && hasil != TextToSpeech.LANG_NOT_SUPPORTED);
-                tts.setSpeechRate(0.95f);
-                tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
-                    @Override
-                    public void onStart(String utteranceId) {}
-
-                    @Override
-                    public void onDone(String utteranceId) {
-                        runOnUiThread(() -> {
-                            if (sedangPutar) {
-                                lanjutAyatBerikutnya();
-                            }
-                        });
-                    }
-
-                    @Override
-                    public void onError(String utteranceId) {
-                        runOnUiThread(() -> {
-                            if (sedangPutar) {
-                                lanjutAyatBerikutnya();
-                            }
-                        });
-                    }
-                });
-            }
-        });
-    }
-
     private void mulaiPutarAyat(int index) {
         if (daftarAyat == null || index < 0 || index >= daftarAyat.length()) {
             hentikanAudio();
@@ -212,7 +182,8 @@ public class SurahActivity extends Activity {
         }
 
         hentikanMediaPlayerSaja();
-        if (tts != null) tts.stop();
+        potonganIndo.clear();
+        indeksPotonganIndo = 0;
 
         sedangPutar = true;
         playingIndex = index;
@@ -230,10 +201,8 @@ public class SurahActivity extends Activity {
         String teksIndo = ayat.optString("terjemah", "");
 
         if (modeSuara == 2) {
-            // Mode Indonesia Saja
-            bacakanTerjemahan(nomorAyat, teksIndo);
+            mulaiStreamingIndo(nomorAyat, teksIndo);
         } else {
-            // Mode Arab+Indo atau Arab Saja
             putarAudioArab(nomorAyat, teksIndo);
         }
     }
@@ -257,7 +226,7 @@ public class SurahActivity extends Activity {
             mediaPlayer.setOnCompletionListener(mp -> {
                 if (!sedangPutar) return;
                 if (modeSuara == 0) {
-                    bacakanTerjemahan(nomorAyat, teksIndo);
+                    mulaiStreamingIndo(nomorAyat, teksIndo);
                 } else {
                     lanjutAyatBerikutnya();
                 }
@@ -276,18 +245,95 @@ public class SurahActivity extends Activity {
         }
     }
 
-    private void bacakanTerjemahan(int nomorAyat, String teksIndo) {
-        if (!ttsSiap || tts == null || teksIndo.isEmpty()) {
-            if (!ttsSiap) {
-                Toast.makeText(this, "Suara Bahasa Indonesia belum aktif di pengaturan TTS HP", Toast.LENGTH_SHORT).show();
-            }
+    private void mulaiStreamingIndo(int nomorAyat, String teksIndo) {
+        potonganIndo.clear();
+        potonganIndo.addAll(pecahTeksIndo(teksIndo));
+        indeksPotonganIndo = 0;
+
+        if (potonganIndo.isEmpty()) {
+            lanjutAyatBerikutnya();
+            return;
+        }
+        putarPotonganIndoBerikutnya(nomorAyat);
+    }
+
+    private void putarPotonganIndoBerikutnya(int nomorAyat) {
+        if (!sedangPutar) return;
+        if (indeksPotonganIndo >= potonganIndo.size()) {
             lanjutAyatBerikutnya();
             return;
         }
 
-        tvStatusAudio.setText("Terjemahan Indonesia • Ayat " + nomorAyat);
-        Bundle params = new Bundle();
-        tts.speak(teksIndo, TextToSpeech.QUEUE_FLUSH, params, "AYAT_" + nomorAyat);
+        String teksBagian = potonganIndo.get(indeksPotonganIndo);
+        indeksPotonganIndo++;
+
+        hentikanMediaPlayerSaja();
+        tvStatusAudio.setText("Memuat suara Indonesia • Ayat " + nomorAyat + "...");
+
+        try {
+            String encoded = URLEncoder.encode(teksBagian, "UTF-8");
+            String url = "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=id&q=" + encoded;
+
+            Map<String, String> headers = new HashMap<>();
+            headers.put("User-Agent", "Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36");
+
+            mediaPlayer = new MediaPlayer();
+            mediaPlayer.setAudioAttributes(new AudioAttributes.Builder()
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .build());
+            mediaPlayer.setDataSource(this, Uri.parse(url), headers);
+            mediaPlayer.setOnPreparedListener(mp -> {
+                if (!sedangPutar) return;
+                tvStatusAudio.setText("Suara Indonesia • Ayat " + nomorAyat);
+                mp.start();
+            });
+            mediaPlayer.setOnCompletionListener(mp -> {
+                if (!sedangPutar) return;
+                putarPotonganIndoBerikutnya(nomorAyat);
+            });
+            mediaPlayer.setOnErrorListener((mp, what, extra) -> {
+                if (sedangPutar) {
+                    Toast.makeText(this, "Gagal memuat suara Indonesia (cek internet)", Toast.LENGTH_SHORT).show();
+                    hentikanAudio();
+                }
+                return true;
+            });
+            mediaPlayer.prepareAsync();
+        } catch (Exception e) {
+            Toast.makeText(this, "Error suara Indonesia: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            hentikanAudio();
+        }
+    }
+
+    private List<String> pecahTeksIndo(String teks) {
+        List<String> hasil = new ArrayList<>();
+        if (teks == null) return hasil;
+
+        String sisa = teks.trim();
+        int batas = 170;
+
+        while (sisa.length() > batas) {
+            int potong = -1;
+            String[] pemisah = {". ", ", ", "; ", ": ", " "};
+            for (String p : pemisah) {
+                int idx = sisa.lastIndexOf(p, batas);
+                if (idx > 40) {
+                    potong = idx + p.length();
+                    break;
+                }
+            }
+            if (potong == -1) {
+                potong = batas;
+            }
+            hasil.add(sisa.substring(0, potong).trim());
+            sisa = sisa.substring(potong).trim();
+        }
+
+        if (!sisa.isEmpty()) {
+            hasil.add(sisa);
+        }
+        return hasil;
     }
 
     private void lanjutAyatBerikutnya() {
@@ -311,12 +357,10 @@ public class SurahActivity extends Activity {
     private void hentikanAudio() {
         sedangPutar = false;
         playingIndex = -1;
+        potonganIndo.clear();
+        indeksPotonganIndo = 0;
         hentikanMediaPlayerSaja();
-        if (tts != null) {
-            try {
-                tts.stop();
-            } catch (Exception ignored) {}
-        }
+
         if (panelAudio != null) {
             panelAudio.setVisibility(View.GONE);
         }
@@ -328,10 +372,6 @@ public class SurahActivity extends Activity {
     @Override
     protected void onDestroy() {
         hentikanAudio();
-        if (tts != null) {
-            tts.shutdown();
-            tts = null;
-        }
         super.onDestroy();
     }
 
