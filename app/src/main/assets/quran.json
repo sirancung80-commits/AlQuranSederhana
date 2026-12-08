@@ -1,0 +1,56 @@
+[
+  {
+    "nomor": 1,
+    "nama": "Al-Fatihah",
+    "arab": "الفاتحة",
+    "arti": "Pembukaan",
+    "ayat": [
+      { "nomor": 1, "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ", "terjemah": "Dengan nama Allah Yang Maha Pengasih, Maha Penyayang." },
+      { "nomor": 2, "arab": "اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ", "terjemah": "Segala puji bagi Allah, Tuhan seluruh alam," },
+      { "nomor": 3, "arab": "الرَّحْمٰنِ الرَّحِيْمِ", "terjemah": "Yang Maha Pengasih, Maha Penyayang," },
+      { "nomor": 4, "arab": "مٰلِكِ يَوْمِ الدِّيْنِ", "terjemah": "Pemilik hari pembalasan." },
+      { "nomor": 5, "arab": "اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ", "terjemah": "Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan." },
+      { "nomor": 6, "arab": "اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ", "terjemah": "Tunjukilah kami jalan yang lurus," },
+      { "nomor": 7, "arab": "صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ەۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ", "terjemah": "(yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat." }
+    ]
+  },
+  {
+    "nomor": 112,
+    "nama": "Al-Ikhlas",
+    "arab": "الاخلاص",
+    "arti": "Memurnikan Keesaan Allah",
+    "ayat": [
+      { "nomor": 1, "arab": "قُلْ هُوَ اللّٰهُ اَحَدٌ", "terjemah": "Katakanlah (Muhammad), \"Dialah Allah, Yang Maha Esa." },
+      { "nomor": 2, "arab": "اَللّٰهُ الصَّمَدُ", "terjemah": "Allah tempat meminta segala sesuatu." },
+      { "nomor": 3, "arab": "لَمْ يَلِدْ وَلَمْ يُوْلَدْ", "terjemah": "(Allah) tidak beranak dan tidak pula diperanakkan." },
+      { "nomor": 4, "arab": "وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ", "terjemah": "Dan tidak ada sesuatu yang setara dengan Dia.\"" }
+    ]
+  },
+  {
+    "nomor": 113,
+    "nama": "Al-Falaq",
+    "arab": "الفلق",
+    "arti": "Waktu Subuh",
+    "ayat": [
+      { "nomor": 1, "arab": "قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ", "terjemah": "Katakanlah, \"Aku berlindung kepada Tuhan yang menguasai subuh (fajar)," },
+      { "nomor": 2, "arab": "مِنْ شَرِّ مَا خَلَقَ", "terjemah": "dari kejahatan (makhluk yang) Dia ciptakan," },
+      { "nomor": 3, "arab": "وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَ", "terjemah": "dan dari kejahatan malam apabila telah gelap gulita," },
+      { "nomor": 4, "arab": "وَمِنْ شَرِّ النَّفّٰثٰتِ فِى الْعُقَدِ", "terjemah": "dan dari kejahatan (perempuan-perempuan) penyihir yang meniup pada buhul-buhul (talinya)," },
+      { "nomor": 5, "arab": "وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ", "terjemah": "dan dari kejahatan orang yang dengki apabila dia dengki.\"" }
+    ]
+  },
+  {
+    "nomor": 114,
+    "nama": "An-Nas",
+    "arab": "الناس",
+    "arti": "Manusia",
+    "ayat": [
+      { "nomor": 1, "arab": "قُلْ اَعُوْذُ بِرَبِّ النَّاسِ", "terjemah": "Katakanlah, \"Aku berlindung kepada Tuhannya manusia," },
+      { "nomor": 2, "arab": "مَلِكِ النَّاسِ", "terjemah": "Raja manusia," },
+      { "nomor": 3, "arab": "اِلٰهِ النَّاسِ", "terjemah": "sembahan manusia," },
+      { "nomor": 4, "arab": "مِنْ شَرِّ الْوَسْوَاسِ ەۙ الْخَنَّاسِ", "terjemah": "dari kejahatan (bisikan) setan yang bersembunyi," },
+      { "nomor": 5, "arab": "الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ", "terjemah": "yang membisikkan (kejahatan) ke dalam dada manusia," },
+      { "nomor": 6, "arab": "مِنَ الْجِنَّةِ وَالنَّاسِ", "terjemah": "dari (golongan) jin dan manusia.\"" }
+    ]
+  }
+]
