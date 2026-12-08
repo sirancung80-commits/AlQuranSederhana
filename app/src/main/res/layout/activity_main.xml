@@ -5,6 +5,51 @@
     android:orientation="vertical"
     android:background="#FAFAFA">
 
+    <LinearLayout
+        android:id="@+id/bannerLanjutBaca"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#E8F5E9"
+        android:padding="14dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="LANJUT BACA TERAKHIR"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:textColor="#2E7D32" />
+
+        <TextView
+            android:id="@+id/tvInfoLanjutBaca"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#1B5E20" />
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/etCariSurah"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Cari nama atau nomor surah..."
+        android:singleLine="true"
+        android:imeOptions="actionSearch"
+        android:padding="14dp"
+        android:textSize="15sp"
+        android:textColor="#212121"
+        android:textColorHint="#757575"
+        android:background="#FFFFFF" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E0E0E0" />
+
     <ListView
         android:id="@+id/listSurah"
         android:layout_width="match_parent"
