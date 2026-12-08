@@ -9,6 +9,7 @@ import android.text.TextWatcher;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ListView;
@@ -39,10 +40,15 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_main);
         setTitle("Al-Quran Neo");
 
+        Button btnAsmaulHusna = findViewById(R.id.btnAsmaulHusna);
         bannerLanjutBaca = findViewById(R.id.bannerLanjutBaca);
         tvInfoLanjutBaca = findViewById(R.id.tvInfoLanjutBaca);
         EditText etCariSurah = findViewById(R.id.etCariSurah);
         ListView listSurah = findViewById(R.id.listSurah);
+
+        btnAsmaulHusna.setOnClickListener(v -> {
+            startActivity(new Intent(MainActivity.this, AsmaulHusnaActivity.class));
+        });
 
         try {
             if (CACHE_QURAN == null) {
@@ -177,4 +183,4 @@ public class MainActivity extends Activity {
             return convertView;
         }
     }
-                  }
+}
